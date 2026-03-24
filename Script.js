@@ -1,13 +1,4 @@
-// ============================================
-// CET138 Portfolio - Shishir Pandey
-// ============================================
-
-// --- Change Text Demo ---
-function changeText() {
-    document.getElementById("demoText").textContent = "Text changed by JavaScript!";
-}
-
-// --- Counter Demo ---
+// Counter variables and functions
 var count = 0;
 
 function incrementCounter() {
@@ -25,12 +16,17 @@ function resetCounter() {
     document.getElementById("counterDisplay").textContent = count;
 }
 
-// --- Colour Changer Demo ---
+// Change text demo
+function changeText() {
+    document.getElementById("demoText").textContent = "Text changed by JavaScript!";
+}
+
+// Colour changer demo
 function changeColour(colour) {
     document.getElementById("colourBox").style.backgroundColor = colour;
 }
 
-// --- Form Validation ---
+// Form Validation
 var form = document.getElementById("jsForm");
 
 if (form) {
@@ -39,7 +35,6 @@ if (form) {
 
         var isValid = true;
 
-        // Get all values
         var fullname = document.getElementById("jsFullname").value.trim();
         var email = document.getElementById("jsEmail").value.trim();
         var password = document.getElementById("jsPassword").value;
@@ -49,10 +44,8 @@ if (form) {
         var deadline = document.getElementById("jsDeadline").value;
         var message = document.getElementById("jsMessage").value.trim();
 
-        // Clear old errors
         clearErrors();
 
-        // Check name
         if (fullname === "") {
             showError("fullnameError", "Full name is required.");
             isValid = false;
@@ -61,7 +54,6 @@ if (form) {
             isValid = false;
         }
 
-        // Check email
         if (email === "") {
             showError("emailError", "Email is required.");
             isValid = false;
@@ -70,7 +62,6 @@ if (form) {
             isValid = false;
         }
 
-        // Check password
         if (password === "") {
             showError("passwordError", "Password is required.");
             isValid = false;
@@ -79,25 +70,21 @@ if (form) {
             isValid = false;
         }
 
-        // Check contact method
         if (!contactMethod) {
             showError("contactError", "Please select a contact method.");
             isValid = false;
         }
 
-        // Check services
         if (services.length === 0) {
             showError("servicesError", "Please select at least one service.");
             isValid = false;
         }
 
-        // Check project type
         if (projectType === "") {
             showError("projectTypeError", "Please select a project type.");
             isValid = false;
         }
 
-        // Check deadline
         if (deadline === "") {
             showError("deadlineError", "Please select a deadline.");
             isValid = false;
@@ -109,7 +96,6 @@ if (form) {
             }
         }
 
-        // Check message
         if (message === "") {
             showError("messageError", "Please enter a message.");
             isValid = false;
@@ -118,7 +104,6 @@ if (form) {
             isValid = false;
         }
 
-        // Show success if everything is valid
         if (isValid) {
             var successDiv = document.getElementById("formSuccess");
             successDiv.style.display = "block";
@@ -127,12 +112,10 @@ if (form) {
     });
 }
 
-// Show error message next to a field
 function showError(elementId, message) {
     document.getElementById(elementId).textContent = message;
 }
 
-// Clear all error messages
 function clearErrors() {
     var errors = document.querySelectorAll(".text-danger");
     for (var i = 0; i < errors.length; i++) {
