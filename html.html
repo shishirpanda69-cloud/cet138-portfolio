@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET138 - HTML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CET138 Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+
+            <h1 class="mb-4">HTML - HyperText Markup Language</h1>
+
+            <section class="mb-5">
+                <h2>What is HTML?</h2>
+                <p>HTML stands for HyperText Markup Language. It is the standard language used to create the structure and content of every web page. HTML is not a programming language. It is a markup language, which means it uses tags to label content so the browser knows how to display it.</p>
+
+                <p>For example, if you want the browser to display a heading, you wrap the text in heading tags like <code>&lt;h1&gt;My Heading&lt;/h1&gt;</code>. The browser reads these tags and shows the content in the right way. The current version is HTML5, which added features like semantic elements, audio and video support, new form input types, and better accessibility.</p>
+
+                <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&h=300&fit=crop" class="img-fluid rounded my-3" alt="Code editor showing HTML markup language">
+            </section>
+
+            <section class="mb-5">
+                <h2>Tags, Elements and Attributes</h2>
+
+                <p><strong>Tags</strong> are keywords in angle brackets. Most come in pairs — an opening tag and a closing tag with a forward slash:</p>
+                <pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></pre>
+
+                <p><strong>Elements</strong> are the complete set of opening tag, content, and closing tag. Some elements like <code>&lt;img&gt;</code> and <code>&lt;br&gt;</code> are self-closing:</p>
+                <pre><code>&lt;p&gt;This is an element.&lt;/p&gt;
+&lt;img src="photo.jpg" alt="A photo"&gt;</code></pre>
+
+                <p><strong>Attributes</strong> give extra information about an element. They sit inside the opening tag:</p>
+                <pre><code>&lt;a href="https://google.com"&gt;Visit Google&lt;/a&gt;
+&lt;img src="photo.jpg" alt="A description"&gt;</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>HTML Document Structure</h2>
+                <p>Every HTML page follows this basic structure:</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;This is my page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <ul>
+                    <li><code>&lt;!DOCTYPE html&gt;</code> — Tells the browser this is HTML5.</li>
+                    <li><code>&lt;html lang="en"&gt;</code> — Root element. <code>lang</code> tells the browser the language.</li>
+                    <li><code>&lt;head&gt;</code> — Metadata the user does not see like page title and encoding.</li>
+                    <li><code>&lt;meta charset="UTF-8"&gt;</code> — Lets the page display special characters.</li>
+                    <li><code>&lt;meta name="viewport"&gt;</code> — Makes the page work on mobile.</li>
+                    <li><code>&lt;body&gt;</code> — Everything visible on the page.</li>
+                </ul>
+            </section>
+
+            <section class="mb-5">
+                <h2>Headings and Paragraphs</h2>
+                <p>HTML has six heading levels from <code>&lt;h1&gt;</code> (biggest) to <code>&lt;h6&gt;</code> (smallest). A page should only have one <code>&lt;h1&gt;</code>. Headings help screen readers navigate and help search engines understand the content. Paragraphs use <code>&lt;p&gt;</code>.</p>
+                <pre><code>&lt;h1&gt;Main Title&lt;/h1&gt;
+&lt;h2&gt;Sub Heading&lt;/h2&gt;
+&lt;h3&gt;Smaller Heading&lt;/h3&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Lists</h2>
+                <p>Unordered lists (<code>&lt;ul&gt;</code>) show bullet points. Ordered lists (<code>&lt;ol&gt;</code>) show numbers. Each item uses <code>&lt;li&gt;</code>.</p>
+                <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+    &lt;li&gt;Write HTML&lt;/li&gt;
+    &lt;li&gt;Add CSS&lt;/li&gt;
+    &lt;li&gt;Add JavaScript&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Links and Images</h2>
+                <p>Links use <code>&lt;a&gt;</code> with <code>href</code> for the destination. <code>target="_blank"</code> opens in a new tab. Images use <code>&lt;img&gt;</code> with <code>src</code> for the file and <code>alt</code> for accessibility.</p>
+                <pre><code>&lt;a href="https://google.com" target="_blank"&gt;Visit Google&lt;/a&gt;
+&lt;img src="photo.jpg" alt="Description of the image"&gt;</code></pre>
+
+                <p>Here is an example of an image embedded in HTML:</p>
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=450&h=200&fit=crop" class="img-fluid rounded my-2" alt="A laptop showing web development code on screen">
+                <p class="text-muted"><small>This image uses the <code>&lt;img&gt;</code> tag with <code>alt</code> text for accessibility.</small></p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Tables</h2>
+                <p>Tables display data in rows and columns. <code>&lt;thead&gt;</code> holds headers, <code>&lt;tbody&gt;</code> holds data. Rows use <code>&lt;tr&gt;</code>, header cells use <code>&lt;th&gt;</code>, data cells use <code>&lt;td&gt;</code>.</p>
+                <pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Name&lt;/th&gt;
+            &lt;th&gt;Type&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;HTML&lt;/td&gt;
+            &lt;td&gt;Markup&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;CSS&lt;/td&gt;
+            &lt;td&gt;Stylesheet&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Semantic HTML5 Elements</h2>
+                <p>HTML5 introduced elements that describe their purpose instead of using <code>&lt;div&gt;</code> for everything:</p>
+                <pre><code>&lt;header&gt;  - Page header with logo and navigation
+&lt;nav&gt;     - Navigation links
+&lt;main&gt;    - Main content of the page
+&lt;section&gt; - A group of related content
+&lt;article&gt; - Self-contained content like a blog post
+&lt;aside&gt;   - Side content like a sidebar
+&lt;footer&gt;  - Footer with copyright info</code></pre>
+                <p>Semantic elements help with accessibility (screen readers can jump to sections), SEO (search engines understand the page better), and readability (developers can understand the code faster). This portfolio uses semantic elements on every page.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>HTML Forms</h2>
+                <p>Forms let users input data. Every login page, search bar, and contact form uses HTML form elements:</p>
+                <ul>
+                    <li><code>type="text"</code> — Single-line text field</li>
+                    <li><code>type="email"</code> — Email field with built-in format checking</li>
+                    <li><code>type="password"</code> — Hides what the user types</li>
+                    <li><code>type="radio"</code> — Pick only one option from a group</li>
+                    <li><code>type="checkbox"</code> — Pick multiple options</li>
+                    <li><code>type="date"</code> — Date picker</li>
+                    <li><code>type="file"</code> — File upload</li>
+                    <li><code>&lt;select&gt;</code> — Dropdown menu</li>
+                    <li><code>&lt;textarea&gt;</code> — Multi-line text box</li>
+                </ul>
+                <p>Every input should have a <code>&lt;label&gt;</code> with <code>for</code> matching the input's <code>id</code> for accessibility. The <code>required</code> attribute stops submission until the field is filled — the browser shows a warning automatically.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Working Example: Contact Form (Raw HTML Only)</h2>
+                <p>This form is built with only HTML — no CSS styling. It looks plain on purpose to show what HTML gives you by default. All required fields must be filled before submitting. In the next sections this same form gets styled with CSS, rebuilt with Bootstrap, and given JavaScript validation.</p>
+
+                <div class="raw-html-form">
+                    <form>
+                        <h3>Project Enquiry Form</h3>
+
+                        <p><strong>1. Basic Information</strong></p>
+
+                        <label for="fullname">Full Name:</label><br>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required><br><br>
+
+                        <label for="email">Email Address:</label><br>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required><br><br>
+
+                        <label for="password">Password:</label><br>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required><br><br>
+
+                        <p><strong>2. Preferred Contact Method</strong></p>
+
+                        <input type="radio" id="contactEmail" name="contact" value="email" required>
+                        <label for="contactEmail">Email</label><br>
+                        <input type="radio" id="contactPhone" name="contact" value="phone">
+                        <label for="contactPhone">Phone</label><br><br>
+
+                        <p><strong>3. Services Interested In</strong></p>
+
+                        <input type="checkbox" id="webDev" name="services" value="webdev">
+                        <label for="webDev">Website Development</label><br>
+                        <input type="checkbox" id="uiDesign" name="services" value="uidesign">
+                        <label for="uiDesign">UI Design</label><br>
+                        <input type="checkbox" id="bugFix" name="services" value="bugfix">
+                        <label for="bugFix">Bug Fixing</label><br><br>
+
+                        <p><strong>4. Project Type</strong></p>
+
+                        <label for="projectType">Select project type:</label><br>
+                        <select id="projectType" name="projectType" required>
+                            <option value="">-- Choose an option --</option>
+                            <option value="portfolio">Portfolio Website</option>
+                            <option value="business">Business Website</option>
+                            <option value="webapp">Web Application</option>
+                        </select><br><br>
+
+                        <p><strong>5. Advanced Inputs</strong></p>
+
+                        <label for="deadline">Project Deadline:</label><br>
+                        <input type="date" id="deadline" name="deadline" required><br><br>
+
+                        <label for="projectFile">Upload Project File:</label><br>
+                        <input type="file" id="projectFile" name="projectFile"><br><br>
+
+                        <p><strong>6. Message</strong></p>
+
+                        <label for="message">Message or Project Description:</label><br>
+                        <textarea id="message" name="message" rows="5" cols="40" placeholder="Describe your project here..." required></textarea><br><br>
+
+                        <p><strong>7. Form Buttons</strong></p>
+
+                        <button type="submit">Submit</button>
+                        <button type="reset">Reset</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <h2>The Code Behind the Form</h2>
+                <pre><code>&lt;form&gt;
+    &lt;label for="fullname"&gt;Full Name:&lt;/label&gt;
+    &lt;input type="text" id="fullname" name="fullname" required&gt;
+
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+
+    &lt;label for="password"&gt;Password:&lt;/label&gt;
+    &lt;input type="password" id="password" name="password" required&gt;
+
+    &lt;input type="radio" id="contactEmail" name="contact" value="email" required&gt;
+    &lt;label for="contactEmail"&gt;Email&lt;/label&gt;
+    &lt;input type="radio" id="contactPhone" name="contact" value="phone"&gt;
+    &lt;label for="contactPhone"&gt;Phone&lt;/label&gt;
+
+    &lt;input type="checkbox" id="webDev" name="services" value="webdev"&gt;
+    &lt;label for="webDev"&gt;Website Development&lt;/label&gt;
+
+    &lt;select id="projectType" name="projectType" required&gt;
+        &lt;option value=""&gt;-- Choose --&lt;/option&gt;
+        &lt;option value="portfolio"&gt;Portfolio Website&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;input type="date" id="deadline" name="deadline" required&gt;
+    &lt;input type="file" id="projectFile" name="projectFile"&gt;
+
+    &lt;textarea id="message" name="message" rows="5" cols="40" required&gt;&lt;/textarea&gt;
+
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+    &lt;button type="reset"&gt;Reset&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>How Each Form Element Works</h2>
+                <p><strong>required:</strong> The browser blocks submission until the field is filled. Shows a warning automatically — no JavaScript needed.</p>
+                <p><strong>Text, Email, Password:</strong> <code>type="text"</code> is a basic field. <code>type="email"</code> checks for "@". <code>type="password"</code> hides characters with dots.</p>
+                <p><strong>Radio Buttons:</strong> Same <code>name</code> means only one can be selected. Picking one deselects the other.</p>
+                <p><strong>Checkboxes:</strong> Allow multiple selections. Each works independently.</p>
+                <p><strong>Select:</strong> First option with empty value is a placeholder. With <code>required</code>, user must pick a real option.</p>
+                <p><strong>Date and File:</strong> <code>type="date"</code> shows a date picker. <code>type="file"</code> lets users upload files.</p>
+                <p><strong>Textarea:</strong> Multi-line text box. <code>rows</code> and <code>cols</code> set the size.</p>
+                <p><strong>Submit and Reset:</strong> Submit sends data. Reset clears all fields.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>What Comes Next?</h2>
+                <p>This form works but looks plain because it uses only HTML. In the <a href="css.html">CSS section</a>, the same form gets styled. In the <a href="bootstrap.html">Bootstrap section</a>, it gets rebuilt with Bootstrap. In the <a href="javascript.html">JavaScript section</a>, it gets validation with error messages.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">&copy; 2025 Shishir Pandey | CET138 Full Stack Development | Student ID: 240832843</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

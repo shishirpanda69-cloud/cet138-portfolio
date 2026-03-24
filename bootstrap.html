@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET138 - Bootstrap Framework</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CET138 Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+
+            <h1 class="mb-4">Bootstrap Framework</h1>
+
+            <section class="mb-5">
+                <h2>What is Bootstrap?</h2>
+                <p>Bootstrap is a free, open-source CSS framework originally created by Twitter. It gives developers ready-made CSS classes and JavaScript components to build responsive, mobile-first websites quickly. Instead of writing CSS from scratch, Bootstrap lets you style elements by adding class names to your HTML.</p>
+                <p>Bootstrap follows a <strong>mobile-first</strong> approach — designed for small screens first, then scales up. Key features include:</p>
+                <ul>
+                    <li>12-column grid system for responsive layouts</li>
+                    <li>Pre-built components like navbars, cards, buttons, and alerts</li>
+                    <li>Utility classes for spacing, text, colours, and display</li>
+                    <li>Responsive breakpoints that adapt layout based on screen size</li>
+                    <li>JavaScript plugins for interactive components</li>
+                    <li>Icon library for adding visual elements</li>
+                </ul>
+            </section>
+
+            <section class="mb-5">
+                <h2>How to Include Bootstrap</h2>
+                <pre><code>&lt;!-- Bootstrap CSS --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+
+&lt;!-- Bootstrap Icons (optional) --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"&gt;
+
+&lt;!-- Bootstrap JavaScript --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+                <p>The first line loads Bootstrap's CSS. The second loads Bootstrap Icons (optional icon library). The third loads the JavaScript for interactive components like navbar toggles, accordions, and dropdowns.</p>
+            </section>
+
+            <!-- ICONS SECTION -->
+            <section class="mb-5">
+                <h2>Bootstrap Icons</h2>
+                <p>Bootstrap provides its own free icon library called <strong>Bootstrap Icons</strong>. You include the icon CSS file and then use <code>&lt;i&gt;</code> tags with class names to add icons anywhere on your page. Icons are useful for making buttons, navigation, and content more visual and easier to understand.</p>
+
+                <h4 class="mt-3">Common Icons</h4>
+                <div style="background-color: #f8f9fa; padding: 20px; border-radius: 5px;" class="mb-3">
+                    <p>
+                        <i class="bi bi-house-door fs-4 me-3"></i>
+                        <i class="bi bi-person fs-4 me-3"></i>
+                        <i class="bi bi-envelope fs-4 me-3"></i>
+                        <i class="bi bi-telephone fs-4 me-3"></i>
+                        <i class="bi bi-search fs-4 me-3"></i>
+                        <i class="bi bi-gear fs-4 me-3"></i>
+                        <i class="bi bi-trash fs-4 me-3"></i>
+                        <i class="bi bi-pencil fs-4 me-3"></i>
+                        <i class="bi bi-download fs-4 me-3"></i>
+                        <i class="bi bi-upload fs-4 me-3"></i>
+                        <i class="bi bi-check-circle fs-4 me-3 text-success"></i>
+                        <i class="bi bi-x-circle fs-4 me-3 text-danger"></i>
+                        <i class="bi bi-exclamation-triangle fs-4 me-3 text-warning"></i>
+                        <i class="bi bi-info-circle fs-4 me-3 text-primary"></i>
+                        <i class="bi bi-github fs-4 me-3"></i>
+                        <i class="bi bi-linkedin fs-4 me-3"></i>
+                    </p>
+                </div>
+
+                <pre><code>&lt;!-- Include icon CSS in head --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"&gt;
+
+&lt;!-- Use icons with i tag --&gt;
+&lt;i class="bi bi-house-door"&gt;&lt;/i&gt;  Home icon
+&lt;i class="bi bi-person"&gt;&lt;/i&gt;      Person icon
+&lt;i class="bi bi-envelope"&gt;&lt;/i&gt;    Email icon
+&lt;i class="bi bi-search"&gt;&lt;/i&gt;      Search icon
+&lt;i class="bi bi-check-circle text-success"&gt;&lt;/i&gt;  Green tick
+&lt;i class="bi bi-x-circle text-danger"&gt;&lt;/i&gt;      Red cross</code></pre>
+
+                <h4 class="mt-3">Icons in Buttons</h4>
+                <p>Icons work well inside buttons to make them clearer:</p>
+                <div class="mb-3">
+                    <button class="btn btn-primary me-2 mb-2"><i class="bi bi-download me-1"></i> Download</button>
+                    <button class="btn btn-success me-2 mb-2"><i class="bi bi-check-circle me-1"></i> Save</button>
+                    <button class="btn btn-danger me-2 mb-2"><i class="bi bi-trash me-1"></i> Delete</button>
+                    <button class="btn btn-secondary me-2 mb-2"><i class="bi bi-pencil me-1"></i> Edit</button>
+                    <button class="btn btn-warning me-2 mb-2"><i class="bi bi-search me-1"></i> Search</button>
+                    <button class="btn btn-outline-primary me-2 mb-2"><i class="bi bi-envelope me-1"></i> Email</button>
+                </div>
+
+                <pre><code>&lt;button class="btn btn-primary"&gt;
+    &lt;i class="bi bi-download me-1"&gt;&lt;/i&gt; Download
+&lt;/button&gt;
+
+&lt;button class="btn btn-danger"&gt;
+    &lt;i class="bi bi-trash me-1"&gt;&lt;/i&gt; Delete
+&lt;/button&gt;</code></pre>
+                <p>The <code>me-1</code> class adds a small margin between the icon and the text. You can combine icons with any Bootstrap button style.</p>
+
+                <h4 class="mt-3">Icons in Alerts</h4>
+                <div class="alert alert-success"><i class="bi bi-check-circle me-2"></i>Success — your file has been saved.</div>
+                <div class="alert alert-danger"><i class="bi bi-x-circle me-2"></i>Error — something went wrong.</div>
+                <div class="alert alert-warning"><i class="bi bi-exclamation-triangle me-2"></i>Warning — please check your input.</div>
+                <div class="alert alert-info"><i class="bi bi-info-circle me-2"></i>Info — there are 3 updates available.</div>
+            </section>
+
+            <section class="mb-5">
+                <h2>The Grid System</h2>
+                <p>Bootstrap divides each row into <strong>12 columns</strong>. Column classes like <code>col-md-6</code> control how many columns an element takes. The <code>md</code> breakpoint means columns sit side by side from 768px and stack on smaller screens.</p>
+
+                <h4 class="mt-3">Two equal columns (6 + 6):</h4>
+                <div class="row mb-3">
+                    <div class="col-md-6 bg-primary text-white p-3 border">col-md-6</div>
+                    <div class="col-md-6 bg-secondary text-white p-3 border">col-md-6</div>
+                </div>
+
+                <h4>Three equal columns (4 + 4 + 4):</h4>
+                <div class="row mb-3">
+                    <div class="col-md-4 bg-success text-white p-3 border">col-md-4</div>
+                    <div class="col-md-4 bg-warning text-dark p-3 border">col-md-4</div>
+                    <div class="col-md-4 bg-danger text-white p-3 border">col-md-4</div>
+                </div>
+
+                <h4>Unequal columns (3 + 9):</h4>
+                <div class="row mb-3">
+                    <div class="col-md-3 bg-info text-dark p-3 border">col-md-3</div>
+                    <div class="col-md-9 bg-dark text-white p-3 border">col-md-9</div>
+                </div>
+
+                <pre class="mt-3"><code>&lt;div class="row"&gt;
+    &lt;div class="col-md-6"&gt;Half&lt;/div&gt;
+    &lt;div class="col-md-6"&gt;Half&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                <p>Breakpoints: <code>col-sm-</code> (576px), <code>col-md-</code> (768px), <code>col-lg-</code> (992px), <code>col-xl-</code> (1200px). Resize your browser to see columns stack.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Buttons</h2>
+                <div class="mb-3">
+                    <button class="btn btn-primary me-2 mb-2">Primary</button>
+                    <button class="btn btn-secondary me-2 mb-2">Secondary</button>
+                    <button class="btn btn-success me-2 mb-2">Success</button>
+                    <button class="btn btn-danger me-2 mb-2">Danger</button>
+                    <button class="btn btn-warning me-2 mb-2">Warning</button>
+                    <button class="btn btn-info me-2 mb-2">Info</button>
+                    <button class="btn btn-outline-primary me-2 mb-2">Outline</button>
+                    <button class="btn btn-lg btn-dark me-2 mb-2">Large</button>
+                    <button class="btn btn-sm btn-light border mb-2">Small</button>
+                </div>
+                <pre><code>&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-outline-primary"&gt;Outline&lt;/button&gt;
+&lt;button class="btn btn-lg btn-dark"&gt;Large&lt;/button&gt;</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Cards</h2>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-laptop me-2"></i>Frontend</h5>
+                                <p class="card-text">Building user interfaces with HTML, CSS, and JavaScript.</p>
+                                <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-server me-2"></i>Backend</h5>
+                                <p class="card-text">Server-side programming with Node.js or Python.</p>
+                                <a href="#" class="btn btn-success btn-sm">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-database me-2"></i>Database</h5>
+                                <p class="card-text">Storing data with MySQL or MongoDB.</p>
+                                <a href="#" class="btn btn-danger btn-sm">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <pre><code>&lt;div class="card"&gt;
+    &lt;div class="card-body"&gt;
+        &lt;h5 class="card-title"&gt;&lt;i class="bi bi-laptop me-2"&gt;&lt;/i&gt;Title&lt;/h5&gt;
+        &lt;p class="card-text"&gt;Description.&lt;/p&gt;
+        &lt;a href="#" class="btn btn-primary btn-sm"&gt;Learn More&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Progress Bars and Badges</h2>
+                <h4>Badges</h4>
+                <p>
+                    <span class="badge bg-primary">HTML</span>
+                    <span class="badge bg-success">CSS</span>
+                    <span class="badge bg-warning text-dark">JavaScript</span>
+                    <span class="badge bg-info text-dark">Bootstrap</span>
+                    <span class="badge bg-danger">Node.js</span>
+                </p>
+                <h4 class="mt-3">Progress Bars</h4>
+                <label>HTML</label>
+                <div class="progress mb-2"><div class="progress-bar bg-primary" style="width: 90%">90%</div></div>
+                <label>CSS</label>
+                <div class="progress mb-2"><div class="progress-bar bg-success" style="width: 80%">80%</div></div>
+                <label>JavaScript</label>
+                <div class="progress mb-2"><div class="progress-bar bg-warning" style="width: 65%">65%</div></div>
+                <label>Bootstrap</label>
+                <div class="progress mb-3"><div class="progress-bar bg-info" style="width: 75%">75%</div></div>
+            </section>
+
+            <section class="mb-5">
+                <h2>Utility Classes</h2>
+                <h4>Spacing</h4>
+                <pre><code>m-3  mt-3  mb-3  ms-3  me-3   /* margin */
+p-3  pt-3  pb-3  ps-3  pe-3   /* padding */
+/* Numbers: 0 to 5 */</code></pre>
+                <h4 class="mt-3">Text and Colours</h4>
+                <pre><code>text-center  text-start  text-end       /* alignment */
+fw-bold  fst-italic  text-muted        /* text style */
+text-primary  text-success  text-danger /* text colour */
+bg-primary  bg-dark  bg-light          /* background */</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Accordion</h2>
+                <div class="accordion mb-3" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                <i class="bi bi-question-circle me-2"></i>What is Bootstrap used for?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">Bootstrap is used for building responsive websites quickly with pre-styled components and a grid system.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                <i class="bi bi-question-circle me-2"></i>How does the grid work?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">The grid divides rows into 12 columns. <code>col-md-6</code> takes half. On small screens columns stack vertically.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                <i class="bi bi-question-circle me-2"></i>Is Bootstrap free?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">Yes. Bootstrap is completely free and open-source.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <h2>Navbar</h2>
+                <p>The navigation bar at the top of this portfolio is a Bootstrap navbar. It collapses into a hamburger menu on small screens. The <code>sticky-top</code> class keeps it visible when scrolling:</p>
+                <pre><code>&lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top"&gt;
+    &lt;div class="container"&gt;
+        &lt;a class="navbar-brand" href="index.html"&gt;My Site&lt;/a&gt;
+        &lt;button class="navbar-toggler" data-bs-toggle="collapse"
+            data-bs-target="#mainNav"&gt;
+            &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;div class="collapse navbar-collapse" id="mainNav"&gt;
+            &lt;ul class="navbar-nav ms-auto"&gt;
+                &lt;li class="nav-item"&gt;
+                    &lt;a class="nav-link" href="index.html"&gt;Home&lt;/a&gt;
+                &lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Working Example: Contact Form (Built with Bootstrap)</h2>
+                <p>Same form from <a href="html.html">HTML</a> and <a href="css.html">CSS</a> sections, rebuilt using only Bootstrap classes — no custom CSS written.</p>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <form>
+                                    <h3 class="text-center mb-4"><i class="bi bi-envelope-paper me-2"></i>Project Enquiry Form</h3>
+
+                                    <h5 class="mb-3 border-bottom pb-2">1. Basic Information</h5>
+                                    <div class="mb-3">
+                                        <label for="bsFullname" class="form-label">Full Name:</label>
+                                        <input type="text" id="bsFullname" name="fullname" class="form-control" placeholder="Enter your full name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bsEmail" class="form-label">Email Address:</label>
+                                        <input type="email" id="bsEmail" name="email" class="form-control" placeholder="Enter your email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bsPassword" class="form-label">Password:</label>
+                                        <input type="password" id="bsPassword" name="password" class="form-control" placeholder="Create a password" required>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">2. Preferred Contact Method</h5>
+                                    <div class="mb-3">
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="bsContactEmail" name="contact" value="email" class="form-check-input" required>
+                                            <label for="bsContactEmail" class="form-check-label">Email</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="bsContactPhone" name="contact" value="phone" class="form-check-input">
+                                            <label for="bsContactPhone" class="form-check-label">Phone</label>
+                                        </div>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">3. Services Interested In</h5>
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="bsWebDev" name="services" value="webdev" class="form-check-input">
+                                            <label for="bsWebDev" class="form-check-label">Website Development</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="checkbox" id="bsUiDesign" name="services" value="uidesign" class="form-check-input">
+                                            <label for="bsUiDesign" class="form-check-label">UI Design</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="checkbox" id="bsBugFix" name="services" value="bugfix" class="form-check-input">
+                                            <label for="bsBugFix" class="form-check-label">Bug Fixing</label>
+                                        </div>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">4. Project Type</h5>
+                                    <div class="mb-3">
+                                        <label for="bsProjectType" class="form-label">Select project type:</label>
+                                        <select id="bsProjectType" name="projectType" class="form-select" required>
+                                            <option value="">-- Choose an option --</option>
+                                            <option value="portfolio">Portfolio Website</option>
+                                            <option value="business">Business Website</option>
+                                            <option value="webapp">Web Application</option>
+                                        </select>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">5. Advanced Inputs</h5>
+                                    <div class="mb-3">
+                                        <label for="bsDeadline" class="form-label">Project Deadline:</label>
+                                        <input type="date" id="bsDeadline" name="deadline" class="form-control" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bsProjectFile" class="form-label">Upload Project File:</label>
+                                        <input type="file" id="bsProjectFile" name="projectFile" class="form-control">
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">6. Message</h5>
+                                    <div class="mb-3">
+                                        <label for="bsMessage" class="form-label">Message or Project Description:</label>
+                                        <textarea id="bsMessage" name="message" class="form-control" rows="5" placeholder="Describe your project here..." required></textarea>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">7. Form Buttons</h5>
+                                    <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i>Submit</button>
+                                    <button type="reset" class="btn btn-secondary ms-2"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <h2>The Bootstrap Code for the Form</h2>
+                <pre><code>&lt;div class="card"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;form&gt;
+      &lt;div class="mb-3"&gt;
+        &lt;label class="form-label"&gt;Name:&lt;/label&gt;
+        &lt;input type="text" class="form-control" required&gt;
+      &lt;/div&gt;
+
+      &lt;div class="form-check form-check-inline"&gt;
+        &lt;input type="radio" class="form-check-input" required&gt;
+        &lt;label class="form-check-label"&gt;Email&lt;/label&gt;
+      &lt;/div&gt;
+
+      &lt;div class="form-check"&gt;
+        &lt;input type="checkbox" class="form-check-input"&gt;
+        &lt;label class="form-check-label"&gt;Web Dev&lt;/label&gt;
+      &lt;/div&gt;
+
+      &lt;select class="form-select" required&gt;
+        &lt;option value=""&gt;Choose...&lt;/option&gt;
+      &lt;/select&gt;
+
+      &lt;input type="file" class="form-control"&gt;
+      &lt;textarea class="form-control" rows="5"&gt;&lt;/textarea&gt;
+
+      &lt;button class="btn btn-primary"&gt;
+        &lt;i class="bi bi-send me-1"&gt;&lt;/i&gt;Submit
+      &lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>How Bootstrap Styles the Form</h2>
+                <p><strong>form-control:</strong> Main class for text, email, password, date, file inputs and textareas. Makes them full width with proper styling and blue focus ring.</p>
+                <p><strong>form-select:</strong> For dropdown <code>&lt;select&gt;</code> elements.</p>
+                <p><strong>form-label:</strong> Adds proper spacing above inputs.</p>
+                <p><strong>form-check:</strong> Wraps radio buttons and checkboxes with their labels. <code>form-check-inline</code> puts them on the same line.</p>
+                <p><strong>mb-3:</strong> Adds consistent spacing between form groups.</p>
+                <p><strong>card:</strong> Wraps the form in a styled container with padding and border.</p>
+                <p><strong>btn btn-primary:</strong> Styled submit button. Icons inside buttons use <code>bi bi-send</code> with <code>me-1</code> for spacing.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Custom CSS vs Bootstrap</h2>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr><th>Feature</th><th>Custom CSS</th><th>Bootstrap</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Styling inputs</td><td>Write CSS for width, padding, border, focus</td><td>Add <code>class="form-control"</code></td></tr>
+                        <tr><td>Buttons</td><td>Write CSS for background, hover, padding</td><td>Add <code>class="btn btn-primary"</code></td></tr>
+                        <tr><td>Container</td><td>Write CSS for max-width, margin, background</td><td>Use <code>card</code> and <code>card-body</code></td></tr>
+                        <tr><td>Icons</td><td>Not included — need separate solution</td><td>Bootstrap Icons library built-in</td></tr>
+                        <tr><td>Responsive</td><td>Write media queries manually</td><td>Built in — grid and components responsive by default</td></tr>
+                        <tr><td>Speed</td><td>Slower — everything from scratch</td><td>Faster — pre-built classes</td></tr>
+                        <tr><td>Customisation</td><td>Full control</td><td>Less control — looks like Bootstrap</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="mb-5">
+                <h2>What Comes Next?</h2>
+                <p>The form now looks professional with Bootstrap classes and icons. In the <a href="javascript.html">JavaScript section</a>, the same form gets custom validation with real-time error messages and a success popup.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">&copy; 2025 Shishir Pandey | CET138 Full Stack Development | Student ID: 240832843</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

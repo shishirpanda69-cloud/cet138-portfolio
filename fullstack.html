@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET138 - What is Full Stack Development?</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CET138 Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="fullstack.html">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+
+            <h1 class="mb-4">What is Full Stack Development?</h1>
+
+            <section class="mb-5">
+                <h2>Definition</h2>
+                <p>Full stack development is the practice of working on all parts of a web application. This includes the frontend (what the user sees in the browser), the backend (the server that processes data), and the database (where data is stored). A full stack developer is someone who understands how all these parts work and can build a complete web application on their own.</p>
+
+                <p>The word "stack" refers to the set of technologies used together. For example, one developer might use HTML, CSS and JavaScript for the frontend, Node.js for the backend, and MongoDB for the database. All these technologies stacked together make up their "full stack".</p>
+
+                <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&h=350&fit=crop" class="img-fluid rounded my-3" alt="Developer working on multiple screens showing full stack development">
+            </section>
+
+            <section class="mb-5">
+                <h2>The Frontend (Client-Side)</h2>
+                <p>The frontend is everything the user can see and interact with in the browser. This includes text, images, buttons, forms, menus and layouts. It is called "client-side" because the code runs on the user's own device, not on a server somewhere else.</p>
+
+                <p>There are three core frontend technologies:</p>
+                <ul>
+                    <li><strong>HTML</strong> — Creates the structure of the page. It defines what is on the page such as headings, paragraphs, images and forms.</li>
+                    <li><strong>CSS</strong> — Controls how the page looks. It handles colours, fonts, spacing, layout and makes the page responsive on different screen sizes.</li>
+                    <li><strong>JavaScript</strong> — Adds behaviour and interactivity. It lets the page respond to user actions like button clicks, form submissions and keyboard input.</li>
+                </ul>
+
+                <p>There are also frontend frameworks like <strong>React</strong>, <strong>Angular</strong> and <strong>Vue.js</strong> that help developers build complex user interfaces faster by providing reusable components.</p>
+
+                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=350&fit=crop" class="img-fluid rounded my-3" alt="Computer screen showing frontend web development with HTML CSS and JavaScript">
+
+                <h4 class="mt-4">Frontend Code Example</h4>
+                <p>This shows how HTML, CSS and JavaScript work together on the frontend. HTML creates a button, CSS styles it, and JavaScript makes it do something when clicked:</p>
+                <pre><code>&lt;!-- HTML creates the structure --&gt;
+&lt;button id="myBtn"&gt;Click Me&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+
+&lt;!-- CSS styles the button --&gt;
+&lt;style&gt;
+    #myBtn {
+        background-color: blue;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+    }
+&lt;/style&gt;
+
+&lt;!-- JavaScript adds behaviour --&gt;
+&lt;script&gt;
+    document.getElementById("myBtn").onclick = function() {
+        document.getElementById("result").textContent = "Button clicked!";
+    };
+&lt;/script&gt;</code></pre>
+                <p>In this example, each technology has its own job. HTML provides the button and paragraph elements. CSS makes the button look blue with white text. JavaScript listens for a click and then changes the paragraph text. This separation of responsibilities is a key idea in web development.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>The Backend (Server-Side)</h2>
+                <p>The backend is the part of the application that runs on a server. Users never see backend code directly. Its job is to receive requests from the frontend, process them, talk to the database if needed, and send a response back to the browser.</p>
+
+                <p>For example, when you log into a website, the frontend sends your username and password to the backend. The backend checks those details against the database and sends back a response telling the frontend whether the login was successful or not.</p>
+
+                <p>Common backend technologies include:</p>
+                <ul>
+                    <li><strong>Node.js</strong> — Lets you run JavaScript on the server. Popular because you can use the same language on frontend and backend.</li>
+                    <li><strong>Python (Django or Flask)</strong> — Python is easy to read and learn. Django gives you lots of built-in tools while Flask is more lightweight.</li>
+                    <li><strong>PHP</strong> — One of the oldest server-side languages. Still used widely, especially with WordPress.</li>
+                    <li><strong>Java (Spring)</strong> — Used for large-scale enterprise applications where performance matters.</li>
+                </ul>
+
+                <p>The backend also handles important things like authentication (checking who the user is), authorisation (checking what the user is allowed to do), data validation (making sure data is correct before saving), and security (protecting against attacks).</p>
+
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=350&fit=crop" class="img-fluid rounded my-3" alt="Server room representing the backend of web applications">
+
+                <h4 class="mt-4">Backend Code Example (Node.js)</h4>
+                <p>This is a simple backend server written in Node.js with Express. It creates routes that the frontend can send requests to:</p>
+                <pre><code>// Import Express framework
+const express = require("express");
+const app = express();
+
+// When someone visits the home page
+app.get("/", function(req, res) {
+    res.send("Welcome to my website!");
+});
+
+// An API route that returns user data as JSON
+app.get("/api/user", function(req, res) {
+    res.json({
+        name: "Shishir Pandey",
+        course: "CET138"
+    });
+});
+
+// Start the server
+app.listen(3000, function() {
+    console.log("Server running on port 3000");
+});</code></pre>
+                <p>This code creates a web server using Express. The <code>app.get("/")</code> line defines what happens when someone visits the homepage. The <code>app.get("/api/user")</code> creates an API endpoint that returns data in JSON format, which the frontend can use. The <code>app.listen(3000)</code> starts the server on port 3000.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>The Database</h2>
+                <p>The database stores all the data that the application needs to remember. Without a database, everything a user enters would be lost as soon as the server restarts. Databases store things like user accounts, products, orders, messages and settings.</p>
+
+                <p>There are two main types:</p>
+                <ul>
+                    <li><strong>Relational Databases (SQL)</strong> — Store data in tables with rows and columns, like a spreadsheet. Each table has a fixed structure. Tables can be linked together using relationships. Examples include MySQL, PostgreSQL and SQLite.</li>
+                    <li><strong>Non-Relational Databases (NoSQL)</strong> — Store data in a more flexible way, usually as documents that look like JSON. There is no fixed structure so the data can change over time. The most popular example is MongoDB.</li>
+                </ul>
+
+                <p>If your data is very structured and relationships between data are important (like a banking app), SQL databases work better. If your data is flexible and needs to scale fast (like a social media app), NoSQL might be a better choice.</p>
+
+                <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&h=350&fit=crop" class="img-fluid rounded my-3" alt="Database concept with data storage">
+
+                <h4 class="mt-4">Database Code Example (SQL)</h4>
+                <p>This shows basic SQL commands to create a table, add data, and retrieve data:</p>
+                <pre><code>-- Create a table for students
+CREATE TABLE students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    student_id VARCHAR(20) NOT NULL,
+    course VARCHAR(100)
+);
+
+-- Add a student to the table
+INSERT INTO students (name, student_id, course)
+VALUES ('Shishir Pandey', '240832843', 'Full Stack Development');
+
+-- Get all students
+SELECT * FROM students;
+
+-- Find one specific student
+SELECT name, course FROM students
+WHERE student_id = '240832843';</code></pre>
+                <p><code>CREATE TABLE</code> makes a new table with columns for id, name, student_id and course. <code>INSERT INTO</code> adds a new row of data. <code>SELECT * FROM students</code> gets all the rows, and the <code>WHERE</code> clause filters the results to find a specific student. This is how the backend talks to the database to save and retrieve information.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>How the Three Layers Connect</h2>
+                <p>The frontend, backend and database work together through a process called the request-response cycle:</p>
+                <ol>
+                    <li>The user does something on the frontend, like clicking a submit button.</li>
+                    <li>The browser sends an HTTP request to the backend server.</li>
+                    <li>The backend receives the request and processes it.</li>
+                    <li>If needed, the backend queries the database to get or save data.</li>
+                    <li>The backend sends an HTTP response back to the browser.</li>
+                    <li>The frontend updates the page to show the result.</li>
+                </ol>
+
+                <p>The user never talks to the database directly. Everything goes through the backend first, which keeps things secure.</p>
+
+                <div class="row text-center my-4 g-3">
+                    <div class="col-md-3">
+                        <div class="p-3 bg-primary text-white rounded">
+                            <strong>Frontend</strong><br>
+                            HTML, CSS, JS
+                        </div>
+                    </div>
+                    <div class="col-md-1 d-flex align-items-center justify-content-center">
+                        <strong>&larr;&rarr;</strong>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-success text-white rounded">
+                            <strong>Backend</strong><br>
+                            Node.js, Python
+                        </div>
+                    </div>
+                    <div class="col-md-1 d-flex align-items-center justify-content-center">
+                        <strong>&larr;&rarr;</strong>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-warning text-dark rounded">
+                            <strong>Database</strong><br>
+                            MySQL, MongoDB
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="mt-4">Full Request-Response Example</h4>
+                <p>This shows how the frontend makes a request to the backend, and the backend queries the database:</p>
+                <pre><code>// Frontend - asking the backend for data
+fetch("http://localhost:3000/api/students")
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function(data) {
+        console.log(data);
+    });
+
+// Backend - handling the request and querying the database
+app.get("/api/students", function(req, res) {
+    db.query("SELECT * FROM students", function(error, results) {
+        if (error) {
+            res.status(500).json({ error: "Something went wrong" });
+        } else {
+            res.json(results);
+        }
+    });
+});</code></pre>
+                <p>The frontend uses <code>fetch()</code> to send a request to the backend API. The backend receives this request and runs a SQL query on the database. If successful, it sends the data back as JSON. If there is an error, it sends an error message. This is how data flows from the database through the backend to the frontend.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Common Technology Stacks</h2>
+                <p>Here are some popular combinations of technologies that developers use:</p>
+
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Stack Name</th>
+                            <th>Frontend</th>
+                            <th>Backend</th>
+                            <th>Database</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MERN</td><td>React</td><td>Express / Node.js</td><td>MongoDB</td></tr>
+                        <tr><td>MEAN</td><td>Angular</td><td>Express / Node.js</td><td>MongoDB</td></tr>
+                        <tr><td>LAMP</td><td>HTML / CSS / JS</td><td>PHP</td><td>MySQL</td></tr>
+                        <tr><td>Django Stack</td><td>HTML / CSS / JS</td><td>Django (Python)</td><td>PostgreSQL</td></tr>
+                    </tbody>
+                </table>
+
+                <p>The MERN stack is very popular right now because it uses JavaScript in all three layers, so a developer only needs to know one language. The LAMP stack is older but still widely used, especially for WordPress websites.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>What Does a Full Stack Developer Do?</h2>
+                <p>A full stack developer works across all parts of a web application. On a typical day they might:</p>
+                <ul>
+                    <li>Build user interface components using HTML, CSS and JavaScript</li>
+                    <li>Write server-side code to handle requests and process data</li>
+                    <li>Design database tables and write queries to store and retrieve data</li>
+                    <li>Fix bugs that could be in the frontend, backend, or database</li>
+                    <li>Make sure the application works on different devices and browsers</li>
+                    <li>Deploy the application to a server so users can access it online</li>
+                </ul>
+                <p>The main advantage of being a full stack developer is that you understand how the whole application works. This makes it easier to find and fix problems and to build features from start to finish.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>How This Portfolio Relates to Full Stack Development</h2>
+                <p>This portfolio focuses on the frontend technologies that are the foundation of full stack development:</p>
+                <ul>
+                    <li><strong>HTML</strong> is used to create the structure of every page</li>
+                    <li><strong>CSS</strong> is used to style and layout the content</li>
+                    <li><strong>Bootstrap</strong> is used as a CSS framework for responsive design</li>
+                    <li><strong>JavaScript</strong> is used to add interactivity and form validation</li>
+                </ul>
+                <p>A running example of a contact form is used throughout the HTML, CSS, Bootstrap and JavaScript sections of this portfolio. The form starts as raw HTML with no styling, then gets styled with CSS, then gets rebuilt with Bootstrap, and finally gets working validation with JavaScript. This shows how each technology adds another layer to a web application, which is the core idea behind full stack development.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">&copy; 2025 Shishir Pandey | CET138 Full Stack Development | Student ID: 240832843</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET138 - CSS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ---- Selector Demos ---- */
+        .selector-demo p { color: #555; }
+        .selector-demo .highlight { color: #d63384; font-weight: bold; }
+        .selector-demo p:first-child { font-size: 1.1em; }
+
+        .descendant-demo div p { color: #0d6efd; font-weight: bold; }
+
+        .attribute-demo input[type="text"] { border: 2px solid #198754; padding: 5px; }
+        .attribute-demo input[type="email"] { border: 2px solid #dc3545; padding: 5px; }
+
+        .group-demo h4,
+        .group-demo p,
+        .group-demo li {
+            color: #6f42c1;
+        }
+
+        .sibling-demo h4 + p {
+            color: #fd7e14;
+            font-weight: bold;
+        }
+
+        /* ---- Box Model Demo ---- */
+        .box-model-demo {
+            width: 220px;
+            padding: 20px;
+            border: 5px solid #333;
+            margin: 20px auto;
+            background-color: #e8f4f8;
+            text-align: center;
+        }
+
+        /* ---- Hover Demos ---- */
+        .hover-demo-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .hover-box {
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            color: white;
+        }
+
+        .hover-box-1 {
+            background-color: #4a90d9;
+            transition: background-color 0.3s ease;
+        }
+        .hover-box-1:hover { background-color: #198754; }
+
+        .hover-box-2 {
+            background-color: #dc3545;
+            transition: transform 0.3s ease;
+        }
+        .hover-box-2:hover { transform: scale(1.15); }
+
+        .hover-box-3 {
+            background-color: #6f42c1;
+            transition: all 0.3s ease;
+        }
+        .hover-box-3:hover { border-radius: 50%; background-color: #fd7e14; }
+
+        .hover-box-4 {
+            background-color: #333;
+            transition: box-shadow 0.3s ease;
+        }
+        .hover-box-4:hover { box-shadow: 0 0 20px rgba(74, 144, 217, 0.8); }
+
+        /* ---- Flexbox Demo ---- */
+        .flex-demo {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .flex-item {
+            background-color: #4a90d9;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 5px;
+        }
+
+        /* ---- Responsive Demo ---- */
+        .responsive-box {
+            background-color: #198754;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .responsive-box { background-color: #dc3545; }
+        }
+
+        /* ---- Styled Form ---- */
+        .styled-form {
+            max-width: 550px;
+            margin: 0 auto;
+            background-color: #f5f7fa;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .styled-form h3 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .styled-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .styled-form input[type="text"],
+        .styled-form input[type="email"],
+        .styled-form input[type="password"],
+        .styled-form input[type="date"],
+        .styled-form select,
+        .styled-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .styled-form input[type="text"]:focus,
+        .styled-form input[type="email"]:focus,
+        .styled-form input[type="password"]:focus,
+        .styled-form input[type="date"]:focus,
+        .styled-form select:focus,
+        .styled-form textarea:focus {
+            border-color: #4a90d9;
+            outline: none;
+        }
+
+        .styled-form .radio-group,
+        .styled-form .checkbox-group { margin-bottom: 15px; }
+
+        .styled-form .radio-group label,
+        .styled-form .checkbox-group label {
+            display: inline;
+            font-weight: normal;
+            margin-right: 15px;
+        }
+
+        .styled-form .section-label {
+            font-size: 16px;
+            color: #333;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .styled-form input[type="file"] { margin-bottom: 15px; }
+
+        .styled-form .btn-submit {
+            background-color: #4a90d9;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .styled-form .btn-submit:hover { background-color: #357ab8; }
+
+        .styled-form .btn-reset {
+            background-color: #999;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-left: 10px;
+        }
+        .styled-form .btn-reset:hover { background-color: #777; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CET138 Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+
+            <h1 class="mb-4">CSS - Cascading Style Sheets</h1>
+
+            <section class="mb-5">
+                <h2>What is CSS?</h2>
+                <p>CSS stands for Cascading Style Sheets. It controls how HTML elements look — colours, fonts, spacing, layout and positioning. HTML defines what is on the page, CSS defines how it looks. Without CSS every website would be plain black text on a white background.</p>
+                <p>The word "cascading" means when multiple rules apply to the same element, the browser uses a priority system to decide which wins. This is based on specificity, source order, and importance.</p>
+                <img src="https://images.unsplash.com/photo-1523437113738-bbd3cc89fb19?w=800&h=300&fit=crop" class="img-fluid rounded my-3" alt="CSS code on a dark editor">
+            </section>
+
+            <section class="mb-5">
+                <h2>CSS Syntax</h2>
+                <p>A CSS rule has a <strong>selector</strong> that targets an element and a <strong>declaration block</strong> with the styles:</p>
+                <pre><code>selector {
+    property: value;
+}
+
+p {
+    color: blue;
+    font-size: 16px;
+}</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Three Ways to Apply CSS</h2>
+
+                <h4>1. Inline CSS</h4>
+                <p>Written on the element with <code>style</code> attribute. Not recommended.</p>
+                <pre><code>&lt;p style="color: red;"&gt;Red text.&lt;/p&gt;</code></pre>
+
+                <h4 class="mt-3">2. Internal CSS</h4>
+                <p>Written in a <code>&lt;style&gt;</code> tag in the <code>&lt;head&gt;</code>. Good for page-specific styles.</p>
+                <pre><code>&lt;style&gt;
+    p { color: red; }
+&lt;/style&gt;</code></pre>
+
+                <h4 class="mt-3">3. External CSS</h4>
+                <p>Written in a separate <code>.css</code> file. <strong>Best practice</strong> — keeps HTML and CSS separate.</p>
+                <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+            </section>
+
+            <!-- EXPANDED SELECTORS SECTION -->
+            <section class="mb-5">
+                <h2>CSS Selectors</h2>
+                <p>Selectors are how you tell CSS which elements to style. There are many types of selectors, and understanding them is essential for writing good CSS. Below is each type with an explanation, code, and a live demo.</p>
+
+                <!-- Element Selector -->
+                <h4 class="mt-4">1. Element Selector</h4>
+                <p>Targets all elements of that type on the page. If you write <code>p { color: grey; }</code>, every single paragraph on the page becomes grey. This is the simplest selector but also the least specific.</p>
+                <pre><code>p { color: grey; }
+h1 { font-size: 32px; }
+a { text-decoration: none; }</code></pre>
+
+                <!-- Class Selector -->
+                <h4 class="mt-4">2. Class Selector</h4>
+                <p>Targets elements with a specific class name. Classes start with a dot in CSS and can be applied to multiple elements. This is the most commonly used selector because it is reusable and specific enough for most cases.</p>
+                <pre><code>.highlight { color: pink; font-weight: bold; }
+.error { color: red; }
+.success { color: green; }
+
+&lt;p class="highlight"&gt;This is highlighted.&lt;/p&gt;
+&lt;p class="error"&gt;This is an error.&lt;/p&gt;</code></pre>
+
+                <!-- ID Selector -->
+                <h4 class="mt-4">3. ID Selector</h4>
+                <p>Targets one unique element. IDs start with a hash in CSS and should only be used once per page. ID selectors have higher specificity than class selectors, so they override class styles when both apply to the same element.</p>
+                <pre><code>#header { background-color: black; color: white; }
+#footer { text-align: center; }
+
+&lt;div id="header"&gt;My Header&lt;/div&gt;</code></pre>
+
+                <!-- Pseudo-class Selector -->
+                <h4 class="mt-4">4. Pseudo-class Selector</h4>
+                <p>Targets elements in a specific state or position. <code>:hover</code> applies when the mouse is over the element. <code>:first-child</code> targets the first child element. <code>:last-child</code> targets the last one. <code>:focus</code> applies when an input is clicked into.</p>
+                <pre><code>a:hover { color: red; }
+p:first-child { font-size: 1.2em; }
+p:last-child { margin-bottom: 0; }
+input:focus { border-color: blue; }</code></pre>
+
+                <!-- Descendant Selector -->
+                <h4 class="mt-4">5. Descendant Selector</h4>
+                <p>Targets elements that are inside another element. You write the parent selector first, then a space, then the child selector. This only affects elements nested inside the parent, not all elements of that type on the page.</p>
+                <pre><code>/* Only paragraphs inside a div are blue */
+div p {
+    color: blue;
+    font-weight: bold;
+}
+
+/* Only links inside the nav are white */
+nav a {
+    color: white;
+}</code></pre>
+
+                <!-- Adjacent Sibling Selector -->
+                <h4 class="mt-4">6. Adjacent Sibling Selector</h4>
+                <p>Targets an element that comes directly after another element. Uses the <code>+</code> symbol. This is useful when you want to style the first paragraph after a heading differently.</p>
+                <pre><code>/* Only the paragraph directly after an h4 */
+h4 + p {
+    color: orange;
+    font-weight: bold;
+}</code></pre>
+
+                <!-- Grouping Selector -->
+                <h4 class="mt-4">7. Grouping Selector</h4>
+                <p>Applies the same styles to multiple selectors at once using commas. This saves you from writing the same CSS rules multiple times.</p>
+                <pre><code>/* Same colour for headings, paragraphs, and list items */
+h4, p, li {
+    color: purple;
+}</code></pre>
+
+                <!-- Attribute Selector -->
+                <h4 class="mt-4">8. Attribute Selector</h4>
+                <p>Targets elements based on their attributes. This is especially useful for styling different input types differently without needing separate classes. For example, you can give text inputs a green border and email inputs a red border.</p>
+                <pre><code>/* Text inputs get green border */
+input[type="text"] {
+    border: 2px solid green;
+}
+
+/* Email inputs get red border */
+input[type="email"] {
+    border: 2px solid red;
+}
+
+/* Links that open in new tab get special style */
+a[target="_blank"] {
+    font-weight: bold;
+}</code></pre>
+
+                <!-- Universal Selector -->
+                <h4 class="mt-4">9. Universal Selector</h4>
+                <p>The <code>*</code> selector targets every element on the page. It is often used to reset default browser styles like margins and padding.</p>
+                <pre><code>/* Remove default margin and padding from everything */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}</code></pre>
+
+                <h4 class="mt-5">Live Selector Demos</h4>
+
+                <p><strong>Element, Class, and Pseudo-class selectors:</strong></p>
+                <div class="selector-demo" style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+                    <p>First paragraph — larger because of <code>:first-child</code> pseudo-class.</p>
+                    <p>Normal paragraph with grey colour from element selector <code>p</code>.</p>
+                    <p class="highlight">This has class <code>.highlight</code> — pink and bold from class selector.</p>
+                </div>
+
+                <p><strong>Descendant selector</strong> — only paragraphs inside the div are blue:</p>
+                <div class="descendant-demo" style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+                    <div>
+                        <p>This paragraph is inside a div — it is blue and bold.</p>
+                    </div>
+                </div>
+
+                <p><strong>Adjacent sibling selector</strong> — only the paragraph directly after the h4 is orange:</p>
+                <div class="sibling-demo" style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+                    <h4>This is a heading</h4>
+                    <p>This paragraph comes right after h4 — it is orange and bold.</p>
+                    <p>This paragraph is not directly after h4 — normal styling.</p>
+                </div>
+
+                <p><strong>Grouping selector</strong> — h4, p, and li all share the same purple colour:</p>
+                <div class="group-demo" style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+                    <h4>Purple heading</h4>
+                    <p>Purple paragraph</p>
+                    <ul><li>Purple list item</li></ul>
+                </div>
+
+                <p><strong>Attribute selector</strong> — text input has green border, email input has red border:</p>
+                <div class="attribute-demo" style="background-color: #f8f9fa; padding: 15px; border-radius: 5px;">
+                    <label>Text input:</label><br>
+                    <input type="text" placeholder="Green border"><br><br>
+                    <label>Email input:</label><br>
+                    <input type="email" placeholder="Red border">
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <h2>The Cascade and Specificity</h2>
+                <p>When multiple rules target the same element, specificity decides which wins:</p>
+                <ul>
+                    <li><strong>Universal selector</strong> (<code>*</code>) — lowest specificity</li>
+                    <li><strong>Element selectors</strong> (<code>p</code>, <code>h1</code>) — low</li>
+                    <li><strong>Class selectors</strong> (<code>.highlight</code>) — medium</li>
+                    <li><strong>ID selectors</strong> (<code>#header</code>) — high</li>
+                    <li><strong>Inline styles</strong> — highest (except <code>!important</code>)</li>
+                </ul>
+                <p>If two rules have the same specificity, the one written last in the code wins. This is why the order of CSS rules matters.</p>
+                <pre><code>p { color: blue; }           /* specificity: 0,0,1 */
+.text-red { color: red; }    /* specificity: 0,1,0 - wins over element */
+#special { color: green; }   /* specificity: 1,0,0 - wins over class */</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>The Box Model</h2>
+                <p>Every element is a box with four layers: <strong>content</strong>, <strong>padding</strong>, <strong>border</strong>, and <strong>margin</strong>.</p>
+                <div class="box-model-demo">
+                    <strong>Content</strong><br>Padding: 20px<br>Border: 5px<br>Margin: 20px
+                </div>
+                <pre><code>.box {
+    width: 220px;
+    padding: 20px;
+    border: 5px solid #333;
+    margin: 20px auto;
+}</code></pre>
+                <p>Total width = 220 + 20 + 20 + 5 + 5 = 270px. <code>margin: 20px auto</code> centres the box.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Colours and Fonts</h2>
+                <pre><code>color: red;                    /* Named */
+color: #4a90d9;                /* Hex */
+color: rgb(74, 144, 217);     /* RGB */
+color: rgba(0, 0, 0, 0.5);   /* RGBA with transparency */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Hover Effects and Transitions</h2>
+                <p>Below are four different hover effects — try hovering over each box:</p>
+                <div class="hover-demo-container">
+                    <div class="hover-box hover-box-1">Colour Change</div>
+                    <div class="hover-box hover-box-2">Scale Up</div>
+                    <div class="hover-box hover-box-3">Shape Change</div>
+                    <div class="hover-box hover-box-4">Glow Effect</div>
+                </div>
+                <pre class="mt-3"><code>.box-1 { transition: background-color 0.3s ease; }
+.box-1:hover { background-color: #198754; }
+
+.box-2 { transition: transform 0.3s ease; }
+.box-2:hover { transform: scale(1.15); }
+
+.box-3 { transition: all 0.3s ease; }
+.box-3:hover { border-radius: 50%; background-color: #fd7e14; }
+
+.box-4 { transition: box-shadow 0.3s ease; }
+.box-4:hover { box-shadow: 0 0 20px rgba(74, 144, 217, 0.8); }</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Flexbox Layout</h2>
+                <div class="flex-demo" style="background-color: #f8f9fa; padding: 15px; border-radius: 5px;">
+                    <div class="flex-item">Item 1</div>
+                    <div class="flex-item">Item 2</div>
+                    <div class="flex-item">Item 3</div>
+                    <div class="flex-item">Item 4</div>
+                </div>
+                <pre class="mt-3"><code>.flex-demo {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}</code></pre>
+                <p><code>display: flex</code> arranges children in a row. <code>gap</code> adds space. <code>justify-content: center</code> centres them. <code>flex-wrap: wrap</code> wraps on small screens.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Responsive Design with Media Queries</h2>
+                <div class="responsive-box my-3">
+                    This box is <strong>green on desktop</strong> and <strong>red on mobile</strong> (resize browser to see)
+                </div>
+                <pre><code>.responsive-box { background-color: #198754; }
+
+@media (max-width: 768px) {
+    .responsive-box { background-color: #dc3545; }
+}</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>Working Example: Contact Form (Styled with CSS)</h2>
+                <p>Same form from the <a href="html.html">HTML section</a> but styled with custom CSS.</p>
+                <div class="styled-form">
+                    <form>
+                        <h3>Project Enquiry Form</h3>
+
+                        <p class="section-label"><strong>1. Basic Information</strong></p>
+                        <label for="cssFullname">Full Name:</label>
+                        <input type="text" id="cssFullname" name="fullname" placeholder="Enter your full name" required>
+                        <label for="cssEmail">Email Address:</label>
+                        <input type="email" id="cssEmail" name="email" placeholder="Enter your email" required>
+                        <label for="cssPassword">Password:</label>
+                        <input type="password" id="cssPassword" name="password" placeholder="Create a password" required>
+
+                        <p class="section-label"><strong>2. Preferred Contact Method</strong></p>
+                        <div class="radio-group">
+                            <input type="radio" id="cssContactEmail" name="contact" value="email" required>
+                            <label for="cssContactEmail">Email</label>
+                            <input type="radio" id="cssContactPhone" name="contact" value="phone">
+                            <label for="cssContactPhone">Phone</label>
+                        </div>
+
+                        <p class="section-label"><strong>3. Services Interested In</strong></p>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="cssWebDev" name="services" value="webdev">
+                            <label for="cssWebDev">Website Development</label><br>
+                            <input type="checkbox" id="cssUiDesign" name="services" value="uidesign">
+                            <label for="cssUiDesign">UI Design</label><br>
+                            <input type="checkbox" id="cssBugFix" name="services" value="bugfix">
+                            <label for="cssBugFix">Bug Fixing</label>
+                        </div>
+
+                        <p class="section-label"><strong>4. Project Type</strong></p>
+                        <label for="cssProjectType">Select project type:</label>
+                        <select id="cssProjectType" name="projectType" required>
+                            <option value="">-- Choose an option --</option>
+                            <option value="portfolio">Portfolio Website</option>
+                            <option value="business">Business Website</option>
+                            <option value="webapp">Web Application</option>
+                        </select>
+
+                        <p class="section-label"><strong>5. Advanced Inputs</strong></p>
+                        <label for="cssDeadline">Project Deadline:</label>
+                        <input type="date" id="cssDeadline" name="deadline" required>
+                        <label for="cssProjectFile">Upload Project File:</label>
+                        <input type="file" id="cssProjectFile" name="projectFile">
+
+                        <p class="section-label"><strong>6. Message</strong></p>
+                        <label for="cssMessage">Message or Project Description:</label>
+                        <textarea id="cssMessage" name="message" rows="5" placeholder="Describe your project here..." required></textarea>
+
+                        <p class="section-label"><strong>7. Form Buttons</strong></p>
+                        <button type="submit" class="btn-submit">Submit</button>
+                        <button type="reset" class="btn-reset">Reset</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <h2>The CSS Code for the Form</h2>
+                <pre><code>.styled-form {
+    max-width: 550px;
+    margin: 0 auto;
+    background-color: #f5f7fa;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.styled-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.styled-form input[type="text"],
+.styled-form input[type="email"],
+.styled-form input[type="password"],
+.styled-form select,
+.styled-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.styled-form input:focus {
+    border-color: #4a90d9;
+    outline: none;
+}
+
+.styled-form .btn-submit {
+    background-color: #4a90d9;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.styled-form .btn-submit:hover {
+    background-color: #357ab8;
+}</code></pre>
+            </section>
+
+            <section class="mb-5">
+                <h2>How the CSS Styles the Form</h2>
+                <p><strong>Container:</strong> <code>max-width: 550px</code> and <code>margin: 0 auto</code> centres the form. Light grey background with rounded corners creates a card look.</p>
+                <p><strong>Labels:</strong> <code>display: block</code> puts labels on their own line. For radio/checkbox, <code>display: inline</code> keeps them next to the input.</p>
+                <p><strong>Inputs:</strong> <code>width: 100%</code> makes them full width. <code>box-sizing: border-box</code> includes padding in the width. The attribute selector <code>input[type="text"]</code> targets only text inputs without affecting radios or checkboxes.</p>
+                <p><strong>Focus:</strong> <code>:focus</code> changes border to blue. <code>outline: none</code> removes the default browser outline.</p>
+                <p><strong>Buttons:</strong> Custom colours with <code>:hover</code> effects. <code>cursor: pointer</code> shows a hand icon.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>HTML Only vs HTML + CSS</h2>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr><th>Feature</th><th>HTML Only</th><th>HTML + CSS</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Layout</td><td>Default width, no alignment</td><td>Full width inputs, centred form</td></tr>
+                        <tr><td>Background</td><td>Plain white</td><td>Grey card with rounded corners</td></tr>
+                        <tr><td>Spacing</td><td>Uneven gaps with br tags</td><td>Consistent margins and padding</td></tr>
+                        <tr><td>Focus</td><td>Default browser outline</td><td>Blue border on active field</td></tr>
+                        <tr><td>Buttons</td><td>Default browser buttons</td><td>Custom coloured with hover</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="mb-5">
+                <h2>What Comes Next?</h2>
+                <p>In this section CSS was written by hand. In the <a href="bootstrap.html">Bootstrap section</a>, the same form gets rebuilt using Bootstrap classes for faster responsive design. In the <a href="javascript.html">JavaScript section</a>, it gets custom validation.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">&copy; 2025 Shishir Pandey | CET138 Full Stack Development | Student ID: 240832843</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET138 - JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CET138 Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="javascript.html">JavaScript</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+
+            <h1 class="mb-4">JavaScript</h1>
+
+            <!-- What is JavaScript -->
+            <section class="mb-5">
+                <h2>What is JavaScript?</h2>
+                <p>JavaScript is a programming language that adds interactivity and dynamic behaviour to web pages. HTML creates the structure, CSS controls the appearance, and JavaScript controls the <strong>behaviour</strong> — what happens when a user clicks a button, submits a form, types in a field, or does anything on the page.</p>
+
+                <p>Unlike HTML and CSS which describe what things are and how they look, JavaScript gives the browser step-by-step instructions on what to do. It can make decisions with conditionals, repeat actions with loops, store data in variables, respond to user events, and update the page content without reloading.</p>
+
+                <p>JavaScript works with the <strong>DOM (Document Object Model)</strong>. The DOM is the browser's representation of the HTML page as a tree of objects. When JavaScript changes the DOM, the browser immediately updates what the user sees on screen. This is what makes modern websites feel fast and interactive instead of static.</p>
+
+                <p>JavaScript can be added to a page in two ways:</p>
+                <ul>
+                    <li><strong>Internal:</strong> Written inside a <code>&lt;script&gt;</code> tag in the HTML file.</li>
+                    <li><strong>External:</strong> Written in a separate <code>.js</code> file and linked with <code>&lt;script src="script.js"&gt;</code>. This is the best practice because it keeps the code organised and allows the same script to be used on multiple pages.</li>
+                </ul>
+                <p>This portfolio uses an external JavaScript file called <code>script.js</code>.</p>
+
+                <img src="https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=800&h=300&fit=crop" class="img-fluid rounded my-3" alt="JavaScript code on a computer screen">
+            </section>
+
+            <!-- Variables -->
+            <section class="mb-5">
+                <h2>Variables and Data Types</h2>
+                <p>Variables are containers that store data values. JavaScript has three ways to declare a variable:</p>
+                <pre><code>var name = "Shishir";     // old way - function scoped
+let age = 21;             // modern way - block scoped, value can change
+const course = "CET138";  // constant - value cannot be changed after setting</code></pre>
+
+                <p><code>let</code> is used when the value might change later. <code>const</code> is used when the value should never change. <code>var</code> is the older way and still works but <code>let</code> and <code>const</code> are preferred in modern JavaScript.</p>
+
+                <p>JavaScript has several data types:</p>
+                <pre><code>let text = "Hello";          // String - text inside quotes
+let number = 42;             // Number - whole number
+let decimal = 3.14;          // Number - decimal number
+let isStudent = true;        // Boolean - true or false
+let items = [1, 2, 3];      // Array - a list of values
+let empty = null;            // Null - intentionally empty
+let notSet;                  // Undefined - no value assigned yet</code></pre>
+
+                <p>You can check the type of a value using <code>typeof</code>:</p>
+                <pre><code>typeof "Hello"     // "string"
+typeof 42          // "number"
+typeof true        // "boolean"
+typeof [1, 2, 3]   // "object" (arrays are objects in JS)</code></pre>
+            </section>
+
+            <!-- Operators -->
+            <section class="mb-5">
+                <h2>Operators</h2>
+                <p>JavaScript uses operators to perform calculations and comparisons:</p>
+
+                <h4>Arithmetic Operators</h4>
+                <pre><code>let a = 10;
+let b = 3;
+
+a + b    // 13 (addition)
+a - b    // 7 (subtraction)
+a * b    // 30 (multiplication)
+a / b    // 3.33 (division)
+a % b    // 1 (remainder)
+a++      // adds 1 to a
+a--      // subtracts 1 from a</code></pre>
+
+                <h4 class="mt-3">Comparison Operators</h4>
+                <pre><code>a === b    // equal to (strict - checks type too)
+a !== b    // not equal to
+a > b      // greater than
+a < b      // less than
+a >= b     // greater than or equal to
+a <= b     // less than or equal to</code></pre>
+
+                <h4 class="mt-3">String Concatenation</h4>
+                <pre><code>let firstName = "Shishir";
+let lastName = "Pandey";
+let fullName = firstName + " " + lastName;
+// Result: "Shishir Pandey"</code></pre>
+                <p>The <code>+</code> operator joins strings together. You can also join strings with variables to create dynamic messages like <code>"Hello, " + name + "!"</code>.</p>
+            </section>
+
+            <!-- Functions -->
+            <section class="mb-5">
+                <h2>Functions</h2>
+                <p>Functions are reusable blocks of code that perform a specific task. You define a function once and call it whenever you need it. Functions can accept <strong>parameters</strong> (inputs) and <strong>return</strong> a value (output):</p>
+                <pre><code>// Function with parameter and return value
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+var message = greet("Shishir");
+console.log(message);  // "Hello, Shishir!"
+
+// Function with no return value
+function showAlert(text) {
+    alert(text);
+}
+
+showAlert("Welcome!");
+
+// Function with multiple parameters
+function add(a, b) {
+    return a + b;
+}
+
+var result = add(5, 3);  // result = 8</code></pre>
+                <p>Functions make code reusable. Instead of writing the same code 10 times, you write it once in a function and call it whenever needed. The <code>return</code> keyword sends a value back to where the function was called.</p>
+            </section>
+
+            <!-- Conditionals -->
+            <section class="mb-5">
+                <h2>Conditionals</h2>
+                <p>Conditionals let JavaScript make decisions. The <code>if</code> statement checks a condition and runs code only if it is true. You can add <code>else if</code> for more conditions and <code>else</code> as a fallback:</p>
+                <pre><code>var age = 21;
+
+if (age >= 18) {
+    console.log("You are an adult.");
+} else if (age >= 13) {
+    console.log("You are a teenager.");
+} else {
+    console.log("You are a child.");
+}
+
+// Checking if a field is empty
+var name = "";
+
+if (name === "") {
+    console.log("Name is required!");
+} else {
+    console.log("Hello, " + name);
+}
+
+// Checking multiple conditions with && (AND) and || (OR)
+var email = "test@email.com";
+
+if (email === "" || !email.includes("@")) {
+    console.log("Invalid email!");
+}</code></pre>
+                <p><code>===</code> checks if two values are exactly equal. <code>!==</code> checks if they are not equal. <code>&&</code> means AND (both conditions must be true). <code>||</code> means OR (at least one must be true). <code>!</code> means NOT (reverses true/false). These are the building blocks of form validation.</p>
+            </section>
+
+            <!-- Loops -->
+            <section class="mb-5">
+                <h2>Loops</h2>
+                <p>Loops repeat a block of code a set number of times. The most common is the <code>for</code> loop:</p>
+                <pre><code>// Count from 1 to 5
+for (var i = 1; i &lt;= 5; i++) {
+    console.log("Count: " + i);
+}
+// Output: Count: 1, Count: 2, Count: 3, Count: 4, Count: 5
+
+// Loop through an array
+var skills = ["HTML", "CSS", "JavaScript", "Bootstrap"];
+
+for (var i = 0; i &lt; skills.length; i++) {
+    console.log(skills[i]);
+}
+// Output: HTML, CSS, JavaScript, Bootstrap</code></pre>
+                <p>The for loop has three parts: the starting value (<code>var i = 1</code>), the condition to keep looping (<code>i &lt;= 5</code>), and what happens after each loop (<code>i++</code>). The second example uses <code>.length</code> to know how many items are in the array so it loops through all of them.</p>
+            </section>
+
+            <!-- Arrays -->
+            <section class="mb-5">
+                <h2>Arrays</h2>
+                <p>Arrays store multiple values in one variable. Each item has an index number starting from 0:</p>
+                <pre><code>var fruits = ["Apple", "Banana", "Orange"];
+
+fruits[0]         // "Apple" (first item)
+fruits[1]         // "Banana" (second item)
+fruits[2]         // "Orange" (third item)
+fruits.length     // 3 (how many items)
+
+fruits.push("Mango");    // add item to end
+fruits.pop();             // remove last item
+fruits.includes("Apple"); // true - checks if item exists</code></pre>
+                <p>Arrays are useful when you need to store lists of things. In form validation, you might loop through an array of error messages or use <code>querySelectorAll</code> which returns an array-like list of elements.</p>
+            </section>
+
+            <!-- DOM Manipulation -->
+            <section class="mb-5">
+                <h2>DOM Manipulation</h2>
+                <p>The DOM is how JavaScript accesses and changes HTML elements on the page. These are the most common methods:</p>
+                <pre><code>// Find element by ID
+var heading = document.getElementById("myHeading");
+
+// Change text content
+heading.textContent = "New heading text";
+
+// Change CSS styles
+heading.style.color = "red";
+heading.style.fontSize = "24px";
+
+// Get value from an input field
+var input = document.getElementById("nameField");
+var userTyped = input.value;
+
+// Create a new element and add it to the page
+var newParagraph = document.createElement("p");
+newParagraph.textContent = "This paragraph was created by JavaScript";
+document.body.appendChild(newParagraph);
+
+// Remove an element
+var oldElement = document.getElementById("removeMe");
+oldElement.remove();
+
+// Find multiple elements
+var allParagraphs = document.querySelectorAll("p");
+var firstButton = document.querySelector(".btn");</code></pre>
+                <p><code>getElementById</code> finds one element by its id. <code>querySelector</code> finds the first element matching a CSS selector. <code>querySelectorAll</code> finds all matching elements. <code>createElement</code> makes a new element and <code>appendChild</code> adds it to the page.</p>
+
+                <h4 class="mt-4">Live Demo: Change Text</h4>
+                <div style="background-color: #f8f9fa; padding: 20px; border-radius: 5px;">
+                    <p id="demoText" class="fs-5">This text will change when you click the button.</p>
+                    <button class="btn btn-primary" onclick="changeText()">Change Text</button>
+                </div>
+                <pre class="mt-3"><code>function changeText() {
+    document.getElementById("demoText").textContent = "Text changed by JavaScript!";
+}</code></pre>
+                <p>When the button is clicked, <code>onclick</code> calls the function. The function finds the paragraph by its id and changes its text. The page does not reload — JavaScript updates the DOM directly and the browser shows the change instantly.</p>
+            </section>
+
+            <!-- Events -->
+            <section class="mb-5">
+                <h2>Events</h2>
+                <p>Events are things that happen on the page — user clicks, key presses, form submissions, mouse movements. JavaScript can listen for these events and run code when they happen:</p>
+                <pre><code>// Method 1: onclick attribute in HTML (simple but not best practice)
+&lt;button onclick="myFunction()"&gt;Click Me&lt;/button&gt;
+
+// Method 2: addEventListener in JavaScript (better practice)
+var button = document.getElementById("myButton");
+
+button.addEventListener("click", function() {
+    alert("Button was clicked!");
+});
+
+// Common event types:
+// "click"      - user clicks an element
+// "submit"     - form is submitted
+// "input"      - user types in a field
+// "change"     - value of input changes
+// "mouseover"  - mouse moves over element
+// "mouseout"   - mouse leaves element
+// "keydown"    - user presses a key
+// "load"       - page has finished loading</code></pre>
+                <p><code>addEventListener</code> is the preferred method because it keeps JavaScript separate from HTML. The first argument is the event type (like "click") and the second is the function to run when the event happens. You can add multiple event listeners to the same element.</p>
+            </section>
+
+            <!-- Counter Demo -->
+            <section class="mb-5">
+                <h2>Live Demo: Counter</h2>
+                <p>This demonstrates variables, functions, arithmetic operators, and DOM manipulation working together. The variable <code>count</code> keeps its value between button clicks because it is declared in the global scope:</p>
+                <div style="background-color: #f8f9fa; padding: 25px; border-radius: 5px; text-align: center;">
+                    <h2 id="counterDisplay" class="display-4 mb-3">0</h2>
+                    <button class="btn btn-success me-2" onclick="incrementCounter()"><i class="bi bi-plus-lg me-1"></i>Add</button>
+                    <button class="btn btn-danger me-2" onclick="decrementCounter()"><i class="bi bi-dash-lg me-1"></i>Subtract</button>
+                    <button class="btn btn-secondary" onclick="resetCounter()"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+                </div>
+                <pre class="mt-3"><code>var count = 0;
+
+function incrementCounter() {
+    count++;
+    document.getElementById("counterDisplay").textContent = count;
+}
+
+function decrementCounter() {
+    count--;
+    document.getElementById("counterDisplay").textContent = count;
+}
+
+function resetCounter() {
+    count = 0;
+    document.getElementById("counterDisplay").textContent = count;
+}</code></pre>
+                <p><code>count++</code> adds 1 to the variable. <code>count--</code> subtracts 1. After each change the display element is updated with the new value. The variable keeps its value between clicks because it is global — it is not reset each time the function runs.</p>
+            </section>
+
+            <!-- Colour Changer Demo -->
+            <section class="mb-5">
+                <h2>Live Demo: Colour Changer</h2>
+                <p>This shows how function parameters work and how JavaScript changes CSS styles directly. One function handles all five buttons because the colour is passed as a parameter:</p>
+                <div id="colourBox" style="background-color: #f0f0f0; padding: 35px; border-radius: 10px; text-align: center; transition: background-color 0.3s;">
+                    <p class="mb-3">Click a button to change this box's background colour:</p>
+                    <button class="btn btn-danger me-1 mb-1" onclick="changeColour('red')">Red</button>
+                    <button class="btn btn-success me-1 mb-1" onclick="changeColour('green')">Green</button>
+                    <button class="btn btn-primary me-1 mb-1" onclick="changeColour('blue')">Blue</button>
+                    <button class="btn btn-warning me-1 mb-1" onclick="changeColour('yellow')">Yellow</button>
+                    <button class="btn btn-secondary mb-1" onclick="changeColour('#f0f0f0')">Reset</button>
+                </div>
+                <pre class="mt-3"><code>function changeColour(colour) {
+    document.getElementById("colourBox").style.backgroundColor = colour;
+}</code></pre>
+                <p>Each button calls the same function but passes a different colour value. <code>changeColour('red')</code> passes the string "red" as the parameter. Inside the function, <code>style.backgroundColor</code> changes the CSS background colour of the element. The CSS <code>transition</code> on the box makes the colour change smooth.</p>
+            </section>
+
+            <!-- Form Validation Explanation -->
+            <section class="mb-5">
+                <h2>Form Validation with JavaScript</h2>
+                <p>In the <a href="html.html">HTML section</a>, the <code>required</code> attribute provided basic validation. But HTML validation is limited — it only checks if a field is empty or if an email has "@". With JavaScript we can do much more detailed checking:</p>
+                <ul>
+                    <li>Check if the name is at least 2 characters long</li>
+                    <li>Validate that the email contains both "@" and "."</li>
+                    <li>Check that the password is at least 6 characters</li>
+                    <li>Make sure a contact method radio button is selected</li>
+                    <li>Require at least one service checkbox to be ticked</li>
+                    <li>Check that a project type is chosen from the dropdown</li>
+                    <li>Validate that the deadline date is in the future</li>
+                    <li>Make sure the message is at least 10 characters long</li>
+                    <li>Show specific error messages next to each field that fails</li>
+                    <li>Show a success message with the user's name when everything is valid</li>
+                    <li>Prevent the form from submitting if there are any errors</li>
+                </ul>
+                <p>This is called <strong>client-side validation</strong> because it runs in the browser and gives users instant feedback. In a real application, you would also do <strong>server-side validation</strong> because JavaScript can be disabled by the user.</p>
+            </section>
+
+            <!-- Working Form -->
+            <section class="mb-5">
+                <h2>Working Example: Contact Form (with JavaScript Validation)</h2>
+                <p>This is the same form from the previous sections. Now it has full JavaScript validation that checks every field and shows specific error messages in red below each field. The <code>novalidate</code> attribute disables browser validation so JavaScript handles everything. Try submitting with empty fields or invalid data to see it work.</p>
+
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <form id="jsForm" novalidate>
+                                    <h3 class="text-center mb-4"><i class="bi bi-envelope-paper me-2"></i>Project Enquiry Form</h3>
+
+                                    <h5 class="mb-3 border-bottom pb-2">1. Basic Information</h5>
+
+                                    <div class="mb-3">
+                                        <label for="jsFullname" class="form-label">Full Name:</label>
+                                        <input type="text" id="jsFullname" class="form-control" placeholder="Enter your full name">
+                                        <div id="fullnameError" class="text-danger mt-1"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="jsEmail" class="form-label">Email Address:</label>
+                                        <input type="text" id="jsEmail" class="form-control" placeholder="Enter your email">
+                                        <div id="emailError" class="text-danger mt-1"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="jsPassword" class="form-label">Password:</label>
+                                        <input type="password" id="jsPassword" class="form-control" placeholder="Create a password (min 6 characters)">
+                                        <div id="passwordError" class="text-danger mt-1"></div>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">2. Preferred Contact Method</h5>
+
+                                    <div class="mb-3">
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="jsContactEmail" name="jsContact" value="email" class="form-check-input">
+                                            <label for="jsContactEmail" class="form-check-label">Email</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="jsContactPhone" name="jsContact" value="phone" class="form-check-input">
+                                            <label for="jsContactPhone" class="form-check-label">Phone</label>
+                                        </div>
+                                        <div id="contactError" class="text-danger mt-1"></div>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">3. Services Interested In</h5>
+
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input type="checkbox" id="jsWebDev" name="jsServices" value="webdev" class="form-check-input">
+                                            <label for="jsWebDev" class="form-check-label">Website Development</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="checkbox" id="jsUiDesign" name="jsServices" value="uidesign" class="form-check-input">
+                                            <label for="jsUiDesign" class="form-check-label">UI Design</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input type="checkbox" id="jsBugFix" name="jsServices" value="bugfix" class="form-check-input">
+                                            <label for="jsBugFix" class="form-check-label">Bug Fixing</label>
+                                        </div>
+                                        <div id="servicesError" class="text-danger mt-1"></div>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">4. Project Type</h5>
+
+                                    <div class="mb-3">
+                                        <label for="jsProjectType" class="form-label">Select project type:</label>
+                                        <select id="jsProjectType" class="form-select">
+                                            <option value="">-- Choose an option --</option>
+                                            <option value="portfolio">Portfolio Website</option>
+                                            <option value="business">Business Website</option>
+                                            <option value="webapp">Web Application</option>
+                                        </select>
+                                        <div id="projectTypeError" class="text-danger mt-1"></div>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">5. Advanced Inputs</h5>
+
+                                    <div class="mb-3">
+                                        <label for="jsDeadline" class="form-label">Project Deadline:</label>
+                                        <input type="date" id="jsDeadline" class="form-control">
+                                        <div id="deadlineError" class="text-danger mt-1"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="jsProjectFile" class="form-label">Upload Project File:</label>
+                                        <input type="file" id="jsProjectFile" class="form-control">
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">6. Message</h5>
+
+                                    <div class="mb-3">
+                                        <label for="jsMessage" class="form-label">Message or Project Description:</label>
+                                        <textarea id="jsMessage" class="form-control" rows="5" placeholder="Describe your project here..."></textarea>
+                                        <div id="messageError" class="text-danger mt-1"></div>
+                                    </div>
+
+                                    <h5 class="mb-3 border-bottom pb-2">7. Form Buttons</h5>
+
+                                    <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i>Submit</button>
+                                    <button type="reset" class="btn btn-secondary ms-2" onclick="clearErrors()"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+
+                                    <div id="formSuccess" class="alert alert-success mt-3" style="display: none;"></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- JavaScript Code -->
+            <section class="mb-5">
+                <h2>The JavaScript Validation Code</h2>
+                <pre><code>// Get the form element
+var form = document.getElementById("jsForm");
+
+// Listen for form submit event
+form.addEventListener("submit", function(event) {
+    // Stop form from actually submitting and reloading page
+    event.preventDefault();
+
+    var isValid = true;
+
+    // Get all the values from the form fields
+    var fullname = document.getElementById("jsFullname").value.trim();
+    var email = document.getElementById("jsEmail").value.trim();
+    var password = document.getElementById("jsPassword").value;
+    var contactMethod = document.querySelector('input[name="jsContact"]:checked');
+    var services = document.querySelectorAll('input[name="jsServices"]:checked');
+    var projectType = document.getElementById("jsProjectType").value;
+    var deadline = document.getElementById("jsDeadline").value;
+    var message = document.getElementById("jsMessage").value.trim();
+
+    // Clear old error messages first
+    clearErrors();
+
+    // Validate full name
+    if (fullname === "") {
+        showError("fullnameError", "Full name is required.");
+        isValid = false;
+    } else if (fullname.length &lt; 2) {
+        showError("fullnameError", "Name must be at least 2 characters.");
+        isValid = false;
+    }
+
+    // Validate email
+    if (email === "") {
+        showError("emailError", "Email is required.");
+        isValid = false;
+    } else if (!email.includes("@") || !email.includes(".")) {
+        showError("emailError", "Please enter a valid email address.");
+        isValid = false;
+    }
+
+    // Validate password
+    if (password === "") {
+        showError("passwordError", "Password is required.");
+        isValid = false;
+    } else if (password.length &lt; 6) {
+        showError("passwordError", "Password must be at least 6 characters.");
+        isValid = false;
+    }
+
+    // Validate contact method
+    if (!contactMethod) {
+        showError("contactError", "Please select a contact method.");
+        isValid = false;
+    }
+
+    // Validate services
+    if (services.length === 0) {
+        showError("servicesError", "Please select at least one service.");
+        isValid = false;
+    }
+
+    // Validate project type
+    if (projectType === "") {
+        showError("projectTypeError", "Please select a project type.");
+        isValid = false;
+    }
+
+    // Validate deadline
+    if (deadline === "") {
+        showError("deadlineError", "Please select a deadline.");
+        isValid = false;
+    } else {
+        var today = new Date().toISOString().split("T")[0];
+        if (deadline &lt; today) {
+            showError("deadlineError", "Deadline must be in the future.");
+            isValid = false;
+        }
+    }
+
+    // Validate message
+    if (message === "") {
+        showError("messageError", "Please enter a message.");
+        isValid = false;
+    } else if (message.length &lt; 10) {
+        showError("messageError", "Message must be at least 10 characters.");
+        isValid = false;
+    }
+
+    // If everything passed, show success
+    if (isValid) {
+        var successDiv = document.getElementById("formSuccess");
+        successDiv.style.display = "block";
+        successDiv.textContent = "Form submitted successfully! Thank you, " + fullname + ".";
+    }
+});
+
+// Function to show an error message
+function showError(elementId, message) {
+    document.getElementById(elementId).textContent = message;
+}
+
+// Function to clear all error messages
+function clearErrors() {
+    var errors = document.querySelectorAll(".text-danger");
+    for (var i = 0; i &lt; errors.length; i++) {
+        errors[i].textContent = "";
+    }
+    document.getElementById("formSuccess").style.display = "none";
+}</code></pre>
+            </section>
+
+            <!-- How validation works -->
+            <section class="mb-5">
+                <h2>How the Validation Works</h2>
+
+                <p><strong>novalidate:</strong> This attribute on the <code>&lt;form&gt;</code> tag disables the browser's built-in HTML validation so our custom JavaScript handles all the checking instead.</p>
+
+                <p><strong>event.preventDefault():</strong> Normally when a form is submitted the page reloads. This line stops that from happening so JavaScript can check the fields first without losing everything the user typed.</p>
+
+                <p><strong>Getting values:</strong> <code>.value</code> gets what the user typed in a field. <code>.trim()</code> removes spaces from the start and end so "  Shishir  " becomes "Shishir". For radio buttons, <code>querySelector('input[name="jsContact"]:checked')</code> finds the one that is selected, or returns <code>null</code> if nothing is selected. For checkboxes, <code>querySelectorAll</code> returns a list of all checked ones — if the list length is 0, nothing was ticked.</p>
+
+                <p><strong>isValid flag:</strong> This variable starts as <code>true</code>. If any validation check fails, it is set to <code>false</code>. At the end, the success message only shows if <code>isValid</code> is still <code>true</code>.</p>
+
+                <p><strong>showError function:</strong> Takes an element id and a message string, then sets the text content of that element. Each form field has a <code>&lt;div&gt;</code> below it with a unique id where the error appears in red.</p>
+
+                <p><strong>clearErrors function:</strong> Uses <code>querySelectorAll(".text-danger")</code> to find all error divs and clear their text. This runs at the start of each submission so old errors do not stay on screen if the user fixes them.</p>
+
+                <p><strong>Date comparison:</strong> <code>new Date().toISOString().split("T")[0]</code> gets today's date in the format "2025-01-15". This is compared with the deadline value to make sure the user picked a future date.</p>
+
+                <p><strong>Success message:</strong> When all checks pass, the success div's <code>display</code> is changed from <code>none</code> to <code>block</code> so it becomes visible. The user's name is included in the message using string concatenation.</p>
+            </section>
+
+            <!-- Validation rules table -->
+            <section class="mb-5">
+                <h2>What Each Validation Checks</h2>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Field</th>
+                            <th>Rule</th>
+                            <th>Error Message</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Full Name</td><td>Not empty, at least 2 characters</td><td>"Full name is required" / "Name must be at least 2 characters"</td></tr>
+                        <tr><td>Email</td><td>Not empty, must have @ and .</td><td>"Email is required" / "Please enter a valid email"</td></tr>
+                        <tr><td>Password</td><td>Not empty, at least 6 characters</td><td>"Password is required" / "Must be at least 6 characters"</td></tr>
+                        <tr><td>Contact</td><td>One radio must be selected</td><td>"Please select a contact method"</td></tr>
+                        <tr><td>Services</td><td>At least one checkbox ticked</td><td>"Please select at least one service"</td></tr>
+                        <tr><td>Project Type</td><td>Must not be placeholder</td><td>"Please select a project type"</td></tr>
+                        <tr><td>Deadline</td><td>Not empty, must be future date</td><td>"Please select a deadline" / "Must be in the future"</td></tr>
+                        <tr><td>Message</td><td>Not empty, at least 10 characters</td><td>"Please enter a message" / "Must be at least 10 characters"</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Comparing all versions -->
+            <section class="mb-5">
+                <h2>Comparing All Four Versions of the Form</h2>
+                <p>The same form was built across four sections. Each technology added a new layer:</p>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Feature</th>
+                            <th>HTML Only</th>
+                            <th>HTML + CSS</th>
+                            <th>Bootstrap</th>
+                            <th>JavaScript</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Structure</td><td>Raw HTML tags</td><td>Same HTML</td><td>Bootstrap classes</td><td>Bootstrap classes</td></tr>
+                        <tr><td>Styling</td><td>None</td><td>Custom CSS</td><td>Bootstrap CSS</td><td>Bootstrap CSS</td></tr>
+                        <tr><td>Validation</td><td>Browser required</td><td>Browser required</td><td>Browser required</td><td>Custom JavaScript</td></tr>
+                        <tr><td>Error messages</td><td>Browser default</td><td>Browser default</td><td>Browser default</td><td>Custom per field</td></tr>
+                        <tr><td>Password check</td><td>No</td><td>No</td><td>No</td><td>Yes — min 6 chars</td></tr>
+                        <tr><td>Date check</td><td>No</td><td>No</td><td>No</td><td>Yes — must be future</td></tr>
+                        <tr><td>Services check</td><td>No</td><td>No</td><td>No</td><td>Yes — at least one</td></tr>
+                        <tr><td>Success message</td><td>No</td><td>No</td><td>No</td><td>Yes — with name</td></tr>
+                    </tbody>
+                </table>
+                <p>This progression shows how each web technology has its own role. HTML provides structure, CSS provides design, Bootstrap speeds up development, and JavaScript adds behaviour and interactivity. Together they demonstrate the frontend side of full stack development.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">&copy; 2025 Shishir Pandey | CET138 Full Stack Development | Student ID: 240832843</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
